@@ -316,7 +316,7 @@ const JoinClub: NextPage = () => {
 
   return (
     <div className="w-full relative bg-white flex flex-col items-start justify-start leading-[normal] tracking-[normal]">
-      <Header group1="/group-1.svg" getAQuote="Contact Us" />
+      <Header />
 
       {/* Hero Section */}
       <section className="self-stretch bg-main-background overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full text-center">
@@ -901,7 +901,7 @@ const JoinClub: NextPage = () => {
 
       <Banner bannerAlignSelf="stretch" containerGap="20px" />
 
-      <Footer kissTech="/kisstech.svg" footerAlignSelf="stretch" />
+      <Footer />
     </div>
   );
 };
