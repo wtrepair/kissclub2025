@@ -127,14 +127,17 @@ const JoinClub: NextPage = () => {
     [],
   );
 
-  const categories = [
-    { id: "phone", label: "Phone", icon: "/phone-icon.svg" },
-    { id: "email", label: "Email", icon: "/email-icon.svg" },
-    { id: "webdev", label: "Web Dev", icon: "/web-icon.svg" },
-    { id: "brand", label: "Create Your Brand", icon: "/web-icon.svg" },
-    { id: "ads", label: "Be Discovered", icon: "/ads-icon.svg" },
-    { id: "payroll", label: "Payroll & Accounting", icon: "/hosting-icon.svg" },
-  ];
+  const categories = useMemo(
+    () => [
+      { id: "phone", label: "Phone", icon: "/phone-icon.svg" },
+      { id: "email", label: "Email", icon: "/email-icon.svg" },
+      { id: "webdev", label: "Web Dev", icon: "/web-icon.svg" },
+      { id: "brand", label: "Create Your Brand", icon: "/web-icon.svg" },
+      { id: "ads", label: "Be Discovered", icon: "/ads-icon.svg" },
+      { id: "payroll", label: "Payroll & Accounting", icon: "/hosting-icon.svg" },
+    ],
+    [],
+  );
 
   const [selectedServices, setSelectedServices] = useState<Record<string, boolean>>(
     () =>
