@@ -1,62 +1,97 @@
-import Head from "next/head";
-import React from "react";
+import { useState, FC } from "react";
+import Link from "next/link";
 
-const Header: React.FC = () => (
-  <>
-    <Head>
-      <link rel="stylesheet" href="/wp-includes/css/dashicons.min.css?ver=6.7.2" />
-      <link rel="stylesheet" href="/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/css/magnific_popup.css?ver=3.3.5" />
-      <link rel="stylesheet" href="/wp-content/plugins/supreme-modules-for-divi/public/css/animate.css?ver=2.5.62" />
-      <link rel="stylesheet" href="/wp-content/plugins/monarch/css/style.css?ver=1.4.14" />
-      <link rel="stylesheet" href="/wp-content/et-cache/98/et-divi-dynamic-tb-78-tb-83-98.css?ver=1750464741" />
-      <link rel="stylesheet" href="/wp-content/plugins/supreme-modules-for-divi/styles/style.min.css?ver=2.5.62" />
-      <link rel="stylesheet" href="/wp-content/themes/Divi/includes/builder/feature/dynamic-assets/assets/css/magnific_popup.css?ver=4.27.4" />
-      <link rel="stylesheet" href="/wp-content/plugins/squad-modules-for-divi/build/divi-builder-4/styles/builder-style.css?ver=3.3.5" />
-    </Head>
-    <div
-      dangerouslySetInnerHTML={{
-        __html: `
-<header class="et-l et-l--header">
-  <div class="et_builder_inner_content et_pb_gutters3">
-    <div class="et_pb_section et_pb_section_0_tb_header et_pb_fullwidth_section et_section_regular et_pb_section--with-menu">
-      <div class="et_pb_module et_pb_fullwidth_menu et_pb_fullwidth_menu_0_tb_header et_pb_bg_layout_light  et_pb_text_align_left et_dropdown_animation_fade et_pb_fullwidth_menu--with-logo et_pb_fullwidth_menu--style-left_aligned">
-        <div class="et_pb_row clearfix">
-          <div class="et_pb_menu__logo-wrap">
-            <div class="et_pb_menu__logo">
-              <img decoding="async" width="480" height="83" src="/wp-content/uploads/2025/04/LogoKisstech-03.png" alt="" srcset="/wp-content/uploads/2025/04/LogoKisstech-03.png 480w, /wp-content/uploads/2025/04/LogoKisstech-03-300x52.png 300w" sizes="(max-width: 480px) 100vw, 480px" class="wp-image-14" />
-            </div>
-          </div>
-          <div class="et_pb_menu__wrap">
-            <div class="et_pb_menu__menu">
-              <nav class="et-menu-nav fullwidth-menu-nav"><ul id="menu-main" class="et-menu fullwidth-menu nav">
-                <li class="et_pb_menu_page_id-home menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-98 current_page_item menu-item-375"><a href="/" aria-current="page">Home</a></li>
-                <li class="et_pb_menu_page_id-213 menu-item menu-item-type-post_type menu-item-object-page menu-item-372"><a href="/about/">About</a></li>
-                <li class="et_pb_menu_page_id-374 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-374">
-                  <a href="#">Services</a>
-                  <ul class="sub-menu">
-                    <li class="et_pb_menu_page_id-328 menu-item menu-item-type-post_type menu-item-object-page menu-item-369"><a href="/domainmail/">DomainMail</a></li>
-                    <li class="et_pb_menu_page_id-273 menu-item menu-item-type-post_type menu-item-object-page menu-item-371"><a href="/ringsuite/">RingSuite</a></li>
-                    <li class="et_pb_menu_page_id-356 menu-item menu-item-type-post_type menu-item-object-page menu-item-368"><a href="/contentpilot/">ContentPilot</a></li>
-                    <li class="et_pb_menu_page_id-302 menu-item menu-item-type-post_type menu-item-object-page menu-item-370"><a href="/paywise/">PayWise</a></li>
-                  </ul>
-                </li>
-                <li class="et_pb_menu_page_id-11 menu-item menu-item-type-post_type menu-item-object-page menu-item-373"><a href="/lp/">Club Membership LP</a></li>
-              </ul></nav>
-            </div>
-            <div class="et_mobile_nav_menu">
-              <div class="mobile_nav closed">
-                <span class="mobile_menu_bar"></span>
-              </div>
-            </div>
-          </div>
-        </div>
+const NAV_ITEMS = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  {
+    href: "/services", // adjust if you have a dedicated services page
+    label: "Services",
+  },
+  { href: "/lp", label: "Club Membership LP" },
+];
+
+const Header: FC = () => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="bg-white shadow-sm sticky top-0 z-50 w-full">
+      <div className="max-w-7xl mx-auto flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
+        {/* Logo */}
+        <Link href="/" className="flex items-center gap-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/wp-content/uploads/2025/04/LogoKisstech-03.png"
+            alt="Kisstech logo"
+            className="h-10 w-auto"
+          />
+        </Link>
+
+        {/* Desktop navigation */}
+        <nav className="hidden md:flex gap-8">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-gray-600 hover:text-accent font-medium transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Mobile hamburger */}
+        <button
+          className="md:hidden p-2 text-accent focus:outline-none"
+          onClick={() => setOpen((s) => !s)}
+          aria-label="Toggle navigation menu"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            className="w-6 h-6"
+          >
+            {open ? (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            ) : (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            )}
+          </svg>
+        </button>
       </div>
-    </div>
-  </div>
-</header>`
-      }}
-    />
-  </>
-);
+
+      {/* Mobile menu */}
+      {open && (
+        <nav className="md:hidden bg-white border-t shadow-sm">
+          <ul className="flex flex-col divide-y">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="block py-3 px-4 text-gray-600 hover:bg-main-background hover:text-accent transition-colors"
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+  );
+};
 
 export default Header;

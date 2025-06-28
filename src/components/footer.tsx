@@ -1,56 +1,103 @@
-import React from "react";
+import Link from "next/link";
+import { FC } from "react";
 
-const Footer: React.FC = () => (
-  <div
-    dangerouslySetInnerHTML={{
-      __html: `
-<footer class="et-l et-l--footer">
-  <div class="et_builder_inner_content et_pb_gutters3">
-    <div class="et_pb_section et_pb_section_0_tb_footer et_pb_with_background et_section_regular">
-      <div class="et_pb_row et_pb_row_0_tb_footer">
-        <div class="et_pb_column et_pb_column_1_4 et_pb_column_0_tb_footer  et_pb_css_mix_blend_mode_passthrough">
-          <div class="et_pb_module dsm_menu dsm_menu_0_tb_footer  et_pb_text_align_left et_pb_bg_layout_light">
-            <div class="et_pb_module_inner">
-              <nav class="dsm-menu-container" role="navigation" itemscope itemtype="http://schema.org/SiteNavigationElement"><ul id="menu-main-1" class="dsm-menu dsm-menu-style-type-disc dsm-menu-layout-vertical">
-                <li class="et_pb_menu_page_id-home menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-98 current_page_item menu-item-375"><a href="/" aria-current="page" itemprop="url"><span itemprop="name">Home</span></a></li>
-                <li class="et_pb_menu_page_id-213 menu-item menu-item-type-post_type menu-item-object-page menu-item-372"><a href="/about/" itemprop="url"><span itemprop="name">About</span></a></li>
-                <li class="et_pb_menu_page_id-374 menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-374">
-                  <a href="#" itemprop="url"><span itemprop="name">Services</span></a>
-                  <ul class="sub-menu">
-                    <li class="et_pb_menu_page_id-328 menu-item menu-item-type-post_type menu-item-object-page menu-item-369"><a href="/domainmail/" itemprop="url"><span itemprop="name">DomainMail</span></a></li>
-                    <li class="et_pb_menu_page_id-273 menu-item menu-item-type-post_type menu-item-object-page menu-item-371"><a href="/ringsuite/" itemprop="url"><span itemprop="name">RingSuite</span></a></li>
-                    <li class="et_pb_menu_page_id-356 menu-item menu-item-type-post_type menu-item-object-page menu-item-368"><a href="/contentpilot/" itemprop="url"><span itemprop="name">ContentPilot</span></a></li>
-                    <li class="et_pb_menu_page_id-302 menu-item menu-item-type-post_type menu-item-object-page menu-item-370"><a href="/paywise/" itemprop="url"><span itemprop="name">PayWise</span></a></li>
-                  </ul>
-                </li>
-                <li class="et_pb_menu_page_id-11 menu-item menu-item-type-post_type menu-item-object-page menu-item-373"><a href="/lp/" itemprop="url"><span itemprop="name">Club Membership LP</span></a></li>
-              </ul></nav>
-            </div>
-          </div>
-        </div>
-        <div class="et_pb_column et_pb_column_1_4 et_pb_column_1_tb_footer  et_pb_css_mix_blend_mode_passthrough">
-          <div class="et_pb_module et_pb_image et_pb_image_0_tb_footer">
-            <span class="et_pb_image_wrap "><img loading="lazy" decoding="async" width="480" height="83" src="/wp-content/uploads/2025/04/LogoKisstech-03.png" alt="" title="LogoKisstech-03" srcset="/wp-content/uploads/2025/04/LogoKisstech-03.png 480w, /wp-content/uploads/2025/04/LogoKisstech-03-300x52.png 300w" sizes="(max-width: 480px) 100vw, 480px" class="wp-image-14"></span>
-          </div>
-        </div>
-        <div class="et_pb_column et_pb_column_1_4 et_pb_column_2_tb_footer  et_pb_css_mix_blend_mode_passthrough">
-          <ul class="et_pb_module et_pb_social_media_follow et_pb_social_media_follow_0_tb_footer clearfix  et_pb_bg_layout_light">
-            <li class="et_pb_social_media_follow_network_0_tb_footer et_pb_social_icon et_pb_social_network_link  et-social-facebook"><a href="#" class="icon et_pb_with_border" title="Follow on Facebook" target="_blank"><span class="et_pb_social_media_follow_network_name" aria-hidden="true">Follow</span></a></li>
-            <li class="et_pb_social_media_follow_network_1_tb_footer et_pb_social_icon et_pb_social_network_link  et-social-twitter"><a href="#" class="icon et_pb_with_border" title="Follow on X" target="_blank"><span class="et_pb_social_media_follow_network_name" aria-hidden="true">Follow</span></a></li>
-            <li class="et_pb_social_media_follow_network_2_tb_footer et_pb_social_icon et_pb_social_network_link  et-social-youtube"><a href="#" class="icon et_pb_with_border" title="Follow on Youtube" target="_blank"><span class="et_pb_social_media_follow_network_name" aria-hidden="true">Follow</span></a></li>
+const Footer: FC = () => {
+  return (
+    <footer className="bg-variant-background text-white pt-12 mt-24">
+      {/* Top section with four columns */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 pb-12">
+        <div>
+          <h3 className="font-bold mb-4">Navigation</h3>
+          <ul className="space-y-2 text-sm">
+            <li>
+              <Link href="/" className="hover:text-accent">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className="hover:text-accent">
+                About
+              </Link>
+            </li>
+            <li>
+              <Link href="/services" className="hover:text-accent">
+                Services
+              </Link>
+            </li>
+            <li>
+              <Link href="/lp" className="hover:text-accent">
+                Club Membership LP
+              </Link>
+            </li>
           </ul>
         </div>
-        <div class="et_pb_column et_pb_column_1_4 et_pb_column_3_tb_footer  et_pb_css_mix_blend_mode_passthrough et-last-child">
-          <div class="et_pb_module et_pb_text et_pb_text_0_tb_footer  et_pb_text_align_left et_pb_bg_layout_dark">
-            <div class="et_pb_text_inner">All rights reserved. 2025 Kisstech</div>
+
+        <div>
+          <h3 className="font-bold mb-4">Brand</h3>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/wp-content/uploads/2025/04/LogoKisstech-03.png"
+            alt="Kisstech logo"
+            className="h-12 w-auto"
+          />
+        </div>
+
+        <div>
+          <h3 className="font-bold mb-4">Follow Us</h3>
+          <div className="flex space-x-4">
+            <Link href="#" className="hover:text-accent" aria-label="Facebook">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="w-6 h-6"
+              >
+                <path d="M22 12a10 10 0 10-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.3V12h2.3l-.4 3h-1.9v7A10 10 0 0022 12z" />
+              </svg>
+            </Link>
+            <Link href="#" className="hover:text-accent" aria-label="Twitter">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="w-6 h-6"
+              >
+                <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 001.9-2.37 8.6 8.6 0 01-2.73 1.04A4.28 4.28 0 0015.5 4a4.28 4.28 0 00-4.28 4.28c0 .34.04.67.1.99A12.15 12.15 0 013 5.1a4.28 4.28 0 001.33 5.73 4.27 4.27 0 01-1.94-.54v.05a4.28 4.28 0 003.43 4.19 4.3 4.3 0 01-1.93.07 4.28 4.28 0 004 2.97A8.59 8.59 0 012 19.54 12.11 12.11 0 008.29 21c7.55 0 11.68-6.26 11.68-11.68l-.01-.53A8.34 8.34 0 0022.46 6z" />
+              </svg>
+            </Link>
+            <Link href="#" className="hover:text-accent" aria-label="YouTube">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="w-6 h-6"
+              >
+                <path d="M21.8 8s-.2-1.5-.8-2.2c-.7-.8-1.5-.8-1.9-.8C15.7 5 12 5 12 5h-.1s-3.7 0-7.1.1c-.4 0-1.2 0-1.9.8C2.3 7.5 2.2 9 2.2 9S2 10.8 2 12.6v1.1c0 1.8.2 3.6.2 3.6s.2 1.5.8 2.2c.7.8 1.6.8 2 1 1.5.1 6.8.1 6.8.1s3.7 0 7.1-.1c.4 0 1.2 0 1.9-.8.6-.7.8-2.2.8-2.2s.2-1.8.2-3.6v-1.1c0-1.8-.2-3.6-.2-3.6zm-12 6.1V9.2l5.4 2.5-5.4 2.4z" />
+              </svg>
+            </Link>
           </div>
         </div>
+
+        <div className="flex flex-col justify-between">
+          <div className="text-xl md:text-3xl font-bold space-y-1 md:space-y-0 md:flex md:space-x-8">
+            <span className="block md:inline">Operate</span>
+            <span className="hidden md:inline">|</span>
+            <span className="block md:inline">Innovate</span>
+            <span className="hidden md:inline">|</span>
+            <span className="block md:inline">Thrive</span>
+          </div>
+          <p className="mt-6 md:mt-0 text-sm md:text-base font-semibold uppercase tracking-wide md:text-right">
+            Empower Your Business
+          </p>
+        </div>
       </div>
-    </div>
-  </div>
-</footer>`
-    }}
-  />
-);
+
+      {/* Bottom bar */}
+      <div className="bg-variant-background border-t border-white/20 text-center py-4 text-sm">
+        All rights reserved. 2025 Kisstech
+      </div>
+    </footer>
+  );
+};
 
 export default Footer;
