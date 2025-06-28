@@ -3,7 +3,6 @@ import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import Header from "../components/header";
 import Footer from "../components/footer";
-import Banner from "../components/banner";
 
 type Service = {
   id: string;
@@ -315,404 +314,406 @@ const JoinClub: NextPage = () => {
     : "opacity-0 translate-y-4";
 
   return (
-    <div className="w-full relative bg-white flex flex-col items-start justify-start leading-[normal] tracking-[normal]">
+    <div className="w-full relative bg-white flex flex-col items-start justify-start leading-[normal] tracking-[normal] min-h-screen">
       <Header />
 
-      {/* Hero Section */}
-      <section className="self-stretch bg-main-background overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full text-center">
-        <div
-          className={`max-w-4xl mx-auto transition-all duration-500 ease-out ${fadeIn}`}
-        >
-          <h1 className="m-0 text-29xl font-bold text-variant-background leading-[1.2] mb-6 mq750:text-19xl mq450:text-15xl font-heading-2">
-            Running a Business Is Hard Enough—Let Us Handle the Tech.
-          </h1>
-
-          <p className="m-0 text-lg text-text leading-[1.6] max-w-2xl mx-auto mb-8 font-body-body-2">
-            Welcome to the KISSTECH Club, a stress-free, one-stop solution for
-            your business technology. No more vendor juggling or hidden fees.
-          </p>
-
-          <p className="text-xl font-medium text-accent mb-8 font-body-body-2">
-            For just $125/month, you&apos;ll be part of the KISSTECH Club—your
-            gateway to flexible, affordable tech services that keep your
-            business running smoothly.
-          </p>
-
-          {/* Scroll indicator */}
-          <div className="animate-bounce mx-auto w-10 h-10 mt-10">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              className="w-10 h-10 text-accent"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 14l-7 7m0 0l-7-7m7 7V3"
-              />
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      {/* Service Selection Section */}
-      <section className="self-stretch bg-white py-16 px-5 flex flex-col items-center">
-        <div className="max-w-5xl w-full mx-auto">
+      <main className="w-full flex-grow">
+        {/* Hero Section */}
+        <section className="self-stretch bg-main-background overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full text-center">
           <div
-            className={`transition-all duration-500 ease-out ${fadeInDelay1}`}
+            className={`max-w-4xl mx-auto transition-all duration-500 ease-out ${fadeIn}`}
           >
-            <div
-              id="club-membership"
-              className="bg-main-background p-6 rounded-xl mb-10 border-l-4 border-accent shadow-sm"
-            >
-              <h2 className="text-3xl font-bold text-variant-background mb-4 font-heading-2">
-                Your Base Club Membership
-              </h2>
-              <div className="flex flex-wrap justify-between items-center">
-                <div className="max-w-2xl">
-                  <p className="text-lg text-text mb-2 font-body-body-2">
-                    Your base membership unlocks access to our team, 24/7
-                    support, and members-only pricing on the services below.
-                  </p>
-                </div>
-                <div className="text-3xl font-bold text-tomato">
-                  $125
-                  <span className="text-lg font-medium font-body-body-2">
-                    /month
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+            <h1 className="m-0 text-29xl font-bold text-variant-background leading-[1.2] mb-6 mq750:text-19xl mq450:text-15xl font-heading-2">
+              Running a Business Is Hard Enough—Let Us Handle the Tech.
+            </h1>
 
-          <h2 className="text-3xl font-bold text-variant-background mb-6 text-center font-heading-2">
-            Choose Your Additional Services
-          </h2>
-
-          <div className="flex gap-8 mq750:flex-col">
-            <aside className="block w-64 mq750:hidden">
-              <nav className="sticky top-24 space-y-2">
-                {categories.map((c) => {
-                  const isActive = activeSection === c.id;
-                  return (
-                    <a
-                      key={c.id}
-                      href={`#${c.id}`}
-                      onClick={(e) => handleSidebarClick(e, c.id)}
-                      className={`group flex items-center gap-2.5 px-3 py-2.5 rounded-lg border shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 ${isActive
-                          ? "bg-accent/10 border-accent/40 shadow-md -translate-y-1"
-                          : "bg-white border-gray-200 hover:border-accent/30"
-                        }`}
-                    >
-                      <div className={`flex-shrink-0 w-6 h-6 rounded-md flex items-center justify-center transition-colors duration-300 ${isActive ? "bg-accent/20" : "bg-main-background group-hover:bg-accent/10"
-                        }`}>
-                        <div
-                          className={`w-4 h-4 transition-colors duration-300 ${isActive ? "text-accent" : ""}`}
-                          style={{
-                            backgroundColor: "currentColor",
-                            maskImage: `url(${c.icon})`,
-                            maskSize: "contain",
-                            maskRepeat: "no-repeat",
-                            WebkitMaskImage: `url(${c.icon})`,
-                            WebkitMaskSize: "contain",
-                            WebkitMaskRepeat: "no-repeat",
-                          }}
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className={`text-sm font-medium transition-colors duration-300 font-heading-2 ${isActive ? "text-accent" : "text-variant-background group-hover:text-accent"
-                          }`}>
-                          {c.label}
-                        </h3>
-                      </div>
-                      <div className={`flex-shrink-0 transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                        }`}>
-                        <svg
-                          className="w-3.5 h-3.5 text-accent"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M9 5l7 7-7 7"
-                          />
-                        </svg>
-                      </div>
-                    </a>
-                  );
-                })}
-              </nav>
-            </aside>
-            <div className="flex-1">
-              {categories.map((c) => (
-                <div key={c.id} id={c.id} className="mb-12">
-                  <h3 className="text-2xl font-bold text-variant-background mb-4 font-heading-2">
-                    {c.label}
-                  </h3>
-                  <div className="grid gap-8 sm:grid-cols-2">
-                    {services
-                      .filter((s) => s.category === c.id)
-                      .map((service) => (
-                        <div
-                          key={service.id}
-                          className={`bg-white rounded-xl border-2 ${selectedServices[service.id]
-                            ? "border-accent/50 border-l-4 border-l-accent"
-                            : "border-border-2/90"
-                            } overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform`}
-                        >
-                          <div
-                            className={`py-8 px-6 cursor-pointer ${selectedServices[service.id] ? "bg-green-100" : "hover:bg-main-background/50"}`}
-                            onClick={() => toggleService(service.id)}
-                          >
-                            <div className="flex justify-between items-start gap-4">
-                              <div className="flex items-center gap-3">
-                                <div
-                                  className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${selectedServices[service.id]
-                                    ? "border-accent bg-accent/10"
-                                    : "border-gray-300"
-                                    }`}
-                                >
-                                  {selectedServices[service.id] && (
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-accent">
-                                      <path fillRule="evenodd" d="M19.916 4.626a.75.75 0 01.208 1.04l-9 13.5a.75.75 0 01-1.154.114l-6-6a.75.75 0 011.06-1.06l5.353 5.353 8.493-12.739a.75.75 0 011.04-.208z" clipRule="evenodd" />
-                                    </svg>
-                                  )}
-                                </div>
-                                <div
-                                  className="w-5 h-5 shrink-0"
-                                  style={{
-                                    backgroundColor: "black",
-                                    maskImage: `url(${service.icon})`,
-                                    maskSize: "contain",
-                                    maskRepeat: "no-repeat",
-                                    WebkitMaskImage: `url(${service.icon})`,
-                                    WebkitMaskSize: "contain",
-                                    WebkitMaskRepeat: "no-repeat",
-                                  }}
-                                />
-                                <h4 className="font-medium text-variant-background font-heading-2">
-                                  {service.name}
-                                </h4>
-                              </div>
-                              <div className="text-lg font-bold text-accent whitespace-nowrap">
-                                ${service.cost}
-                                <span className="text-xs font-medium ml-1 font-body-body-2">
-                                  {service.costType === "monthly" ? "/mo" : " one-time"}
-                                </span>
-                              </div>
-                            </div>
-                            <p className="mt-3 text-sm text-text font-body-body-2">{service.description}</p>
-
-                            {selectedServices[service.id] && (
-                              <div className="mt-4">
-                                {service.additionalUsers && (
-                                  <div className="pb-2">
-                                    <label className="block text-sm font-medium text-text mb-2 font-body-body-2">
-                                      Number of Email Users{' '}
-                                      <span className="text-xs text-text font-body-body-2">(First 5 included, +$5/month each additional)</span>
-                                    </label>
-                                    <div className="flex items-center">
-                                      <button
-                                        className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 disabled:opacity-50 font-body-body-2"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setEmailUsers((prev) => Math.max(5, prev - 1));
-                                        }}
-                                        disabled={emailUsers <= 5}
-                                      >
-                                        <span className="text-accent font-body-body-2">-</span>
-                                      </button>
-                                      <span className="mx-4 font-medium font-body-body-2">{emailUsers}</span>
-                                      <button
-                                        className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 font-body-body-2"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setEmailUsers((prev) => prev + 1);
-                                        }}
-                                      >
-                                        <span className="text-accent font-body-body-2">+</span>
-                                      </button>
-                                    </div>
-                                  </div>
-                                )}
-
-                                {service.additionalCampaigns && (
-                                  <div className="pb-2">
-                                    <label className="block text-sm font-medium text-text mb-2 font-body-body-2">
-                                      Number of Campaigns{' '}
-                                      <span className="text-xs text-text font-body-body-2">($250 per campaign)</span>
-                                    </label>
-                                    <div className="flex items-center">
-                                      <button
-                                        className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 disabled:opacity-50 font-body-body-2"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setCampaigns((prev) => Math.max(1, prev - 1));
-                                        }}
-                                        disabled={campaigns <= 1}
-                                      >
-                                        <span className="text-accent font-body-body-2">-</span>
-                                      </button>
-                                      <span className="mx-4 font-medium font-body-body-2">{campaigns}</span>
-                                      <button
-                                        className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 font-body-body-2"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setCampaigns((prev) => prev + 1);
-                                        }}
-                                      >
-                                        <span className="text-accent font-body-body-2">+</span>
-                                      </button>
-                                    </div>
-                                    <p className="mt-2 text-xs text-text font-body-body-2">
-                                      <span className="font-medium">Note:</span> This will be multiplied by your monthly ad spend below.
-                                    </p>
-                                  </div>
-                                )}
-
-                                {service.id === "adFuel" && (
-                                  <div className="pb-2">
-                                    <label className="block text-sm font-medium text-text mb-2 font-body-body-2">
-                                      Monthly Ad Spend{' '}
-                                      <span className="text-xs text-text font-body-body-2">(Minimum $250/month)</span>
-                                    </label>
-                                    <div className="flex items-center gap-3">
-                                      <button
-                                        className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 disabled:opacity-50 font-body-body-2"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setAdSpend((prev) => Math.max(250, prev - 50));
-                                        }}
-                                        disabled={adSpend <= 250}
-                                      >
-                                        <span className="text-accent font-body-body-2">-</span>
-                                      </button>
-                                      <div className="flex items-center bg-white border border-border-2 rounded-md">
-                                        <span className="pl-3 text-accent font-body-body-2">$</span>
-                                        <input
-                                          type="number"
-                                          value={adSpend}
-                                          min="250"
-                                          step="50"
-                                          className="w-20 px-1 py-1 text-center font-medium font-body-body-2 border-0 outline-none"
-                                          onClick={(e) => e.stopPropagation()}
-                                          onChange={(e) => {
-                                            e.stopPropagation();
-                                            const value = parseInt(e.target.value) || 250;
-                                            setAdSpend(Math.max(250, value));
-                                          }}
-                                        />
-                                      </div>
-                                      <button
-                                        className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 font-body-body-2"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setAdSpend((prev) => prev + 50);
-                                        }}
-                                      >
-                                        <span className="text-accent font-body-body-2">+</span>
-                                      </button>
-                                    </div>
-                                    <p className="mt-2 text-xs text-text font-body-body-2">
-                                      <span className="font-medium">Total monthly cost:</span> ${adSpend} × {campaigns} campaign{campaigns > 1 ? 's' : ''} = ${adSpend * campaigns}/month
-                                    </p>
-                                  </div>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Integration Explanation Section */}
-      {Object.values(selectedServices).some(Boolean) && (
-        <section
-          className={`self-stretch bg-main-background py-14 px-5 transition-all duration-500 ease-out ${fadeInDelay3}`}
-        >
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl font-bold text-variant-background mb-6 font-heading-2">
-              Why These Services Work Best Together
-            </h2>
-            <p className="text-lg text-text font-body-body-2">
-              All of our KISSTECH Club services are designed to work seamlessly,
-              saving you from juggling multiple vendors. Imagine having your
-              phones, emails, website, and ads all under one roof—stress-free
-              and easy to manage.
+            <p className="m-0 text-lg text-text leading-[1.6] max-w-2xl mx-auto mb-8 font-body-body-2">
+              Welcome to the KISSTECH Club, a stress-free, one-stop solution for
+              your business technology. No more vendor juggling or hidden fees.
             </p>
 
-            <div className="mt-10 grid grid-cols-3 gap-6 mq750:grid-cols-1">
-              <div className="bg-white p-6 rounded-xl shadow-sm">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="w-12 h-12 text-accent mx-auto mb-4"
-                >
-                  <path d="M4.5 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM14.25 8.625a3.375 3.375 0 116.75 0 3.375 3.375 0 01-6.75 0zM1.5 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM17.25 19.128l-.001.144a2.25 2.25 0 01-.233.96 10.088 10.088 0 005.06-1.01.75.75 0 00.42-.643 4.875 4.875 0 00-6.957-4.611 8.586 8.586 0 011.71 5.157v.003z" />
-                </svg>
-                <h3 className="text-xl font-bold text-variant-background mb-2 font-heading-2">
-                  Single Support Team
-                </h3>
-                <p className="text-text font-body-body-2">
-                  One call resolves all your tech issues, no matter the service
-                </p>
-              </div>
+            <p className="text-xl font-medium text-accent mb-8 font-body-body-2">
+              For just $125/month, you&apos;ll be part of the KISSTECH Club—your
+              gateway to flexible, affordable tech services that keep your
+              business running smoothly.
+            </p>
 
-              <div className="bg-white p-6 rounded-xl shadow-sm">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="w-12 h-12 text-accent mx-auto mb-4"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <h3 className="text-xl font-bold text-variant-background mb-2 font-heading-2">
-                  Unified Security
-                </h3>
-                <p className="text-text font-body-body-2">
-                  Integrated protection across all your business technology
-                </p>
-              </div>
+            {/* Scroll indicator */}
+            <div className="animate-bounce mx-auto w-10 h-10 mt-10">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                className="w-10 h-10 text-accent"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                />
+              </svg>
+            </div>
+          </div>
+        </section>
 
-              <div className="bg-white p-6 rounded-xl shadow-sm">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="w-12 h-12 text-accent mx-auto mb-4"
-                >
-                  <path d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75zM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 01-1.875-1.875V8.625zM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 013 19.875v-6.75z" />
-                </svg>
-                <h3 className="text-xl font-bold text-variant-background mb-2 font-heading-2">
-                  Optimized Growth
-                </h3>
-                <p className="text-text font-body-body-2">
-                  Services that scale with your business needs
-                </p>
+        {/* Service Selection Section */}
+        <section className="self-stretch bg-white py-16 px-5 flex flex-col items-center">
+          <div className="max-w-5xl w-full mx-auto">
+            <div
+              className={`transition-all duration-500 ease-out ${fadeInDelay1}`}
+            >
+              <div
+                id="club-membership"
+                className="bg-main-background p-6 rounded-xl mb-10 border-l-4 border-accent shadow-sm"
+              >
+                <h2 className="text-3xl font-bold text-variant-background mb-4 font-heading-2">
+                  Your Base Club Membership
+                </h2>
+                <div className="flex flex-wrap justify-between items-center">
+                  <div className="max-w-2xl">
+                    <p className="text-lg text-text mb-2 font-body-body-2">
+                      Your base membership unlocks access to our team, 24/7
+                      support, and members-only pricing on the services below.
+                    </p>
+                  </div>
+                  <div className="text-3xl font-bold text-tomato">
+                    $125
+                    <span className="text-lg font-medium font-body-body-2">
+                      /month
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2 className="text-3xl font-bold text-variant-background mb-6 text-center font-heading-2">
+              Choose Your Additional Services
+            </h2>
+
+            <div className="flex gap-8 mq750:flex-col">
+              <aside className="block w-64 mq750:hidden">
+                <nav className="sticky top-24 space-y-2">
+                  {categories.map((c) => {
+                    const isActive = activeSection === c.id;
+                    return (
+                      <a
+                        key={c.id}
+                        href={`#${c.id}`}
+                        onClick={(e) => handleSidebarClick(e, c.id)}
+                        className={`group flex items-center gap-2.5 px-3 py-2.5 rounded-lg border shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 ${isActive
+                            ? "bg-accent/10 border-accent/40 shadow-md -translate-y-1"
+                            : "bg-white border-gray-200 hover:border-accent/30"
+                          }`}
+                      >
+                        <div className={`flex-shrink-0 w-6 h-6 rounded-md flex items-center justify-center transition-colors duration-300 ${isActive ? "bg-accent/20" : "bg-main-background group-hover:bg-accent/10"
+                          }`}>
+                          <div
+                            className={`w-4 h-4 transition-colors duration-300 ${isActive ? "text-accent" : ""}`}
+                            style={{
+                              backgroundColor: "currentColor",
+                              maskImage: `url(${c.icon})`,
+                              maskSize: "contain",
+                              maskRepeat: "no-repeat",
+                              WebkitMaskImage: `url(${c.icon})`,
+                              WebkitMaskSize: "contain",
+                              WebkitMaskRepeat: "no-repeat",
+                            }}
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className={`text-sm font-medium transition-colors duration-300 font-heading-2 ${isActive ? "text-accent" : "text-variant-background group-hover:text-accent"
+                            }`}>
+                            {c.label}
+                          </h3>
+                        </div>
+                        <div className={`flex-shrink-0 transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                          }`}>
+                          <svg
+                            className="w-3.5 h-3.5 text-accent"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="2"
+                              d="M9 5l7 7-7 7"
+                            />
+                          </svg>
+                        </div>
+                      </a>
+                    );
+                  })}
+                </nav>
+              </aside>
+              <div className="flex-1">
+                {categories.map((c) => (
+                  <div key={c.id} id={c.id} className="mb-12">
+                    <h3 className="text-2xl font-bold text-variant-background mb-4 font-heading-2">
+                      {c.label}
+                    </h3>
+                    <div className="grid gap-8 sm:grid-cols-2">
+                      {services
+                        .filter((s) => s.category === c.id)
+                        .map((service) => (
+                          <div
+                            key={service.id}
+                            className={`bg-white rounded-xl border-2 ${selectedServices[service.id]
+                              ? "border-accent/50 border-l-4 border-l-accent"
+                              : "border-border-2/90"
+                              } overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform`}
+                          >
+                            <div
+                              className={`py-8 px-6 cursor-pointer ${selectedServices[service.id] ? "bg-green-100" : "hover:bg-main-background/50"}`}
+                              onClick={() => toggleService(service.id)}
+                            >
+                              <div className="flex justify-between items-start gap-4">
+                                <div className="flex items-center gap-3">
+                                  <div
+                                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${selectedServices[service.id]
+                                      ? "border-accent bg-accent/10"
+                                      : "border-gray-300"
+                                      }`}
+                                  >
+                                    {selectedServices[service.id] && (
+                                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-accent">
+                                        <path fillRule="evenodd" d="M19.916 4.626a.75.75 0 01.208 1.04l-9 13.5a.75.75 0 01-1.154.114l-6-6a.75.75 0 011.06-1.06l5.353 5.353 8.493-12.739a.75.75 0 011.04-.208z" clipRule="evenodd" />
+                                      </svg>
+                                    )}
+                                  </div>
+                                  <div
+                                    className="w-5 h-5 shrink-0"
+                                    style={{
+                                      backgroundColor: "black",
+                                      maskImage: `url(${service.icon})`,
+                                      maskSize: "contain",
+                                      maskRepeat: "no-repeat",
+                                      WebkitMaskImage: `url(${service.icon})`,
+                                      WebkitMaskSize: "contain",
+                                      WebkitMaskRepeat: "no-repeat",
+                                    }}
+                                  />
+                                  <h4 className="font-medium text-variant-background font-heading-2">
+                                    {service.name}
+                                  </h4>
+                                </div>
+                                <div className="text-lg font-bold text-accent whitespace-nowrap">
+                                  ${service.cost}
+                                  <span className="text-xs font-medium ml-1 font-body-body-2">
+                                    {service.costType === "monthly" ? "/mo" : " one-time"}
+                                  </span>
+                                </div>
+                              </div>
+                              <p className="mt-3 text-sm text-text font-body-body-2">{service.description}</p>
+
+                              {selectedServices[service.id] && (
+                                <div className="mt-4">
+                                  {service.additionalUsers && (
+                                    <div className="pb-2">
+                                      <label className="block text-sm font-medium text-text mb-2 font-body-body-2">
+                                        Number of Email Users{' '}
+                                        <span className="text-xs text-text font-body-body-2">(First 5 included, +$5/month each additional)</span>
+                                      </label>
+                                      <div className="flex items-center">
+                                        <button
+                                          className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 disabled:opacity-50 font-body-body-2"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            setEmailUsers((prev) => Math.max(5, prev - 1));
+                                          }}
+                                          disabled={emailUsers <= 5}
+                                        >
+                                          <span className="text-accent font-body-body-2">-</span>
+                                        </button>
+                                        <span className="mx-4 font-medium font-body-body-2">{emailUsers}</span>
+                                        <button
+                                          className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 font-body-body-2"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            setEmailUsers((prev) => prev + 1);
+                                          }}
+                                        >
+                                          <span className="text-accent font-body-body-2">+</span>
+                                        </button>
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {service.additionalCampaigns && (
+                                    <div className="pb-2">
+                                      <label className="block text-sm font-medium text-text mb-2 font-body-body-2">
+                                        Number of Campaigns{' '}
+                                        <span className="text-xs text-text font-body-body-2">($250 per campaign)</span>
+                                      </label>
+                                      <div className="flex items-center">
+                                        <button
+                                          className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 disabled:opacity-50 font-body-body-2"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            setCampaigns((prev) => Math.max(1, prev - 1));
+                                          }}
+                                          disabled={campaigns <= 1}
+                                        >
+                                          <span className="text-accent font-body-body-2">-</span>
+                                        </button>
+                                        <span className="mx-4 font-medium font-body-body-2">{campaigns}</span>
+                                        <button
+                                          className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 font-body-body-2"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            setCampaigns((prev) => prev + 1);
+                                          }}
+                                        >
+                                          <span className="text-accent font-body-body-2">+</span>
+                                        </button>
+                                      </div>
+                                      <p className="mt-2 text-xs text-text font-body-body-2">
+                                        <span className="font-medium">Note:</span> This will be multiplied by your monthly ad spend below.
+                                      </p>
+                                    </div>
+                                  )}
+
+                                  {service.id === "adFuel" && (
+                                    <div className="pb-2">
+                                      <label className="block text-sm font-medium text-text mb-2 font-body-body-2">
+                                        Monthly Ad Spend{' '}
+                                        <span className="text-xs text-text font-body-body-2">(Minimum $250/month)</span>
+                                      </label>
+                                      <div className="flex items-center gap-3">
+                                        <button
+                                          className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 disabled:opacity-50 font-body-body-2"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            setAdSpend((prev) => Math.max(250, prev - 50));
+                                          }}
+                                          disabled={adSpend <= 250}
+                                        >
+                                          <span className="text-accent font-body-body-2">-</span>
+                                        </button>
+                                        <div className="flex items-center bg-white border border-border-2 rounded-md">
+                                          <span className="pl-3 text-accent font-body-body-2">$</span>
+                                          <input
+                                            type="number"
+                                            value={adSpend}
+                                            min="250"
+                                            step="50"
+                                            className="w-20 px-1 py-1 text-center font-medium font-body-body-2 border-0 outline-none"
+                                            onClick={(e) => e.stopPropagation()}
+                                            onChange={(e) => {
+                                              e.stopPropagation();
+                                              const value = parseInt(e.target.value) || 250;
+                                              setAdSpend(Math.max(250, value));
+                                            }}
+                                          />
+                                        </div>
+                                        <button
+                                          className="w-8 h-8 rounded-full bg-white border border-border-2 flex items-center justify-center hover:bg-white/90 font-body-body-2"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            setAdSpend((prev) => prev + 50);
+                                          }}
+                                        >
+                                          <span className="text-accent font-body-body-2">+</span>
+                                        </button>
+                                      </div>
+                                      <p className="mt-2 text-xs text-text font-body-body-2">
+                                        <span className="font-medium">Total monthly cost:</span> ${adSpend} × {campaigns} campaign{campaigns > 1 ? 's' : ''} = ${adSpend * campaigns}/month
+                                      </p>
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </section>
-      )}
+
+        {/* Integration Explanation Section */}
+        {Object.values(selectedServices).some(Boolean) && (
+          <section
+            className={`self-stretch bg-main-background py-14 px-5 transition-all duration-500 ease-out ${fadeInDelay3}`}
+          >
+            <div className="max-w-4xl mx-auto text-center">
+              <h2 className="text-3xl font-bold text-variant-background mb-6 font-heading-2">
+                Why These Services Work Best Together
+              </h2>
+              <p className="text-lg text-text font-body-body-2">
+                All of our KISSTECH Club services are designed to work seamlessly,
+                saving you from juggling multiple vendors. Imagine having your
+                phones, emails, website, and ads all under one roof—stress-free
+                and easy to manage.
+              </p>
+
+              <div className="mt-10 grid grid-cols-3 gap-6 mq750:grid-cols-1">
+                <div className="bg-white p-6 rounded-xl shadow-sm">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-12 h-12 text-accent mx-auto mb-4"
+                  >
+                    <path d="M4.5 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM14.25 8.625a3.375 3.375 0 116.75 0 3.375 3.375 0 01-6.75 0zM1.5 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM17.25 19.128l-.001.144a2.25 2.25 0 01-.233.96 10.088 10.088 0 005.06-1.01.75.75 0 00.42-.643 4.875 4.875 0 00-6.957-4.611 8.586 8.586 0 011.71 5.157v.003z" />
+                  </svg>
+                  <h3 className="text-xl font-bold text-variant-background mb-2 font-heading-2">
+                    Single Support Team
+                  </h3>
+                  <p className="text-text font-body-body-2">
+                    One call resolves all your tech issues, no matter the service
+                  </p>
+                </div>
+
+                <div className="bg-white p-6 rounded-xl shadow-sm">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-12 h-12 text-accent mx-auto mb-4"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  <h3 className="text-xl font-bold text-variant-background mb-2 font-heading-2">
+                    Unified Security
+                  </h3>
+                  <p className="text-text font-body-body-2">
+                    Integrated protection across all your business technology
+                  </p>
+                </div>
+
+                <div className="bg-white p-6 rounded-xl shadow-sm">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-12 h-12 text-accent mx-auto mb-4"
+                  >
+                    <path d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75zM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 01-1.875-1.875V8.625zM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 013 19.875v-6.75z" />
+                  </svg>
+                  <h3 className="text-xl font-bold text-variant-background mb-2 font-heading-2">
+                    Optimized Growth
+                  </h3>
+                  <p className="text-text font-body-body-2">
+                    Services that scale with your business needs
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
 
       {/* Pricing Summary Section - Fixed at bottom on scroll */}
       <section className="self-stretch bg-white sticky bottom-0 border-t border-border-2 shadow-md py-4 px-5 z-40">
@@ -898,8 +899,6 @@ const JoinClub: NextPage = () => {
           </div>
         </div>
       </section>
-
-      <Banner bannerAlignSelf="stretch" containerGap="20px" />
 
       <Footer />
     </div>

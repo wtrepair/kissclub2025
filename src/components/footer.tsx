@@ -3,7 +3,7 @@ import { FC } from "react";
 
 const Footer: FC = () => {
   return (
-    <footer className="bg-variant-background text-white pt-12 mt-24">
+    <footer className="w-full bg-variant-background text-white pt-12 mt-24">
       {/* Top section with four columns */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 pb-12">
         <div>

@@ -295,312 +295,314 @@ const JoinClubCheckout: NextPage = () => {
     : "opacity-0 translate-y-4";
 
   return (
-    <div className="w-full relative bg-white flex flex-col items-start justify-start leading-[normal] tracking-[normal]">
+    <div className="w-full relative bg-white flex flex-col items-start justify-start leading-[normal] tracking-[normal] min-h-screen">
       <Header />
 
-      {/* Page Content */}
-      <section className="self-stretch bg-main-background overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full">
-        <div
-          className={`max-w-3xl w-full mx-auto transition-all duration-500 ease-out ${fadeIn}`}
-        >
-          {isSuccess ? (
-            <div className="text-center">
-              <div className="bg-white p-10 rounded-xl shadow-sm">
-                <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    className="w-12 h-12 text-accent"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+      <main className="w-full flex-grow">
+        {/* Page Content */}
+        <section className="self-stretch bg-main-background overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full">
+          <div
+            className={`max-w-3xl w-full mx-auto transition-all duration-500 ease-out ${fadeIn}`}
+          >
+            {isSuccess ? (
+              <div className="text-center">
+                <div className="bg-white p-10 rounded-xl shadow-sm">
+                  <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="w-12 h-12 text-accent"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <h1 className="text-29xl font-bold text-variant-background mb-6 mq750:text-19xl mq450:text-15xl font-heading-2">
+                    Welcome to the Club!
+                  </h1>
+                  <p className="text-lg text-text mb-6 font-body-body-2">
+                    Thank you for joining the KISSTECH Club! We&apos;ve sent a
+                    confirmation email to {formData.email}. Our team will be in
+                    touch shortly to set up your services.
+                  </p>
+                  <p className="text-accent font-medium font-body-body-2">
+                    Redirecting you to the homepage...
+                  </p>
                 </div>
-                <h1 className="text-29xl font-bold text-variant-background mb-6 mq750:text-19xl mq450:text-15xl font-heading-2">
-                  Welcome to the Club!
-                </h1>
-                <p className="text-lg text-text mb-6 font-body-body-2">
-                  Thank you for joining the KISSTECH Club! We&apos;ve sent a
-                  confirmation email to {formData.email}. Our team will be in
-                  touch shortly to set up your services.
-                </p>
-                <p className="text-accent font-medium font-body-body-2">
-                  Redirecting you to the homepage...
-                </p>
               </div>
-            </div>
-          ) : (
-            <>
-              <div className="text-center mb-10">
-                <h1 className="text-29xl font-bold text-variant-background mb-4 mq750:text-19xl mq450:text-15xl font-heading-2">
-                  You&apos;re Moments Away from Joining the KISSTECH Club!
-                </h1>
-                <p className="text-lg text-text font-body-body-2">
-                  Review your selections below. We&apos;ll handle the rest—your
-                  tech worries are about to become history!
-                </p>
-              </div>
+            ) : (
+              <>
+                <div className="text-center mb-10">
+                  <h1 className="text-29xl font-bold text-variant-background mb-4 mq750:text-19xl mq450:text-15xl font-heading-2">
+                    You&apos;re Moments Away from Joining the KISSTECH Club!
+                  </h1>
+                  <p className="text-lg text-text font-body-body-2">
+                    Review your selections below. We&apos;ll handle the rest—your
+                    tech worries are about to become history!
+                  </p>
+                </div>
 
-              <div className="grid grid-cols-2 gap-8 mq750:grid-cols-1">
-                {/* Order Summary */}
-                <div
-                  className={`transition-all duration-500 ease-out ${fadeInDelay1}`}
-                >
-                  <div className="bg-white p-6 rounded-xl border border-border-1 shadow-sm">
-                    <h2 className="text-xl font-bold text-variant-background mb-4 font-heading-2">
-                      Your Club Plan
-                    </h2>
+                <div className="grid grid-cols-2 gap-8 mq750:grid-cols-1">
+                  {/* Order Summary */}
+                  <div
+                    className={`transition-all duration-500 ease-out ${fadeInDelay1}`}
+                  >
+                    <div className="bg-white p-6 rounded-xl border border-border-1 shadow-sm">
+                      <h2 className="text-xl font-bold text-variant-background mb-4 font-heading-2">
+                        Your Club Plan
+                      </h2>
 
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-center pb-2 border-b border-border-2">
-                        <span className="font-medium font-body-body-2">
-                          Base Membership
-                        </span>
-                        <span className="font-body-body-2">$125/month</span>
-                      </div>
-
-                      {/* Selected services */}
-                      {services.map((s) => {
-                        const selected = router.query[s.id] === "true";
-                        if (!selected) return null;
-                        let costLabel = s.costType === "monthly" ? `$${s.cost}/month` : `$${s.cost} (one-time)`;
-                        if (s.id === "domainMail") {
-                          costLabel = Number(queryEmailUsers) > 5
-                            ? `$25 + $${(Number(queryEmailUsers) - 5) * 5}/month`
-                            : "$25/month";
-                        }
-                        if (s.id === "adIgnite") {
-                          costLabel = `$${Number(queryCampaigns) * 250} (one-time)`;
-                        }
-                        if (s.id === "adFuel") {
-                          const adSpendAmount = Number(queryAdSpend) || 250;
-                          const campaignCount = Number(queryCampaigns) || 1;
-                          costLabel = `$${adSpendAmount * campaignCount}/month`;
-                        }
-                        return (
-                          <div key={s.id} className="flex justify-between items-center pb-2 border-b border-border-2">
-                            <span className="font-body-body-2">{s.name}</span>
-                            <span className="font-body-body-2">{costLabel}</span>
-                          </div>
-                        );
-                      })}
-
-                      {/* Totals */}
-                      <div className="flex justify-between items-center pt-2 font-bold text-accent">
-                        <span className="font-body-body-2">Monthly Total</span>
-                        <span className="font-body-body-2">
-                          ${queryMonthlyTotal}/month
-                        </span>
-                      </div>
-
-                      {queryOneTimeTotal && Number(queryOneTimeTotal) > 0 && (
-                        <div className="flex justify-between items-center pt-2 font-bold text-tomato">
-                          <span className="font-body-body-2">
-                            One-Time Costs
+                      <div className="space-y-4">
+                        <div className="flex justify-between items-center pb-2 border-b border-border-2">
+                          <span className="font-medium font-body-body-2">
+                            Base Membership
                           </span>
+                          <span className="font-body-body-2">$125/month</span>
+                        </div>
+
+                        {/* Selected services */}
+                        {services.map((s) => {
+                          const selected = router.query[s.id] === "true";
+                          if (!selected) return null;
+                          let costLabel = s.costType === "monthly" ? `$${s.cost}/month` : `$${s.cost} (one-time)`;
+                          if (s.id === "domainMail") {
+                            costLabel = Number(queryEmailUsers) > 5
+                              ? `$25 + $${(Number(queryEmailUsers) - 5) * 5}/month`
+                              : "$25/month";
+                          }
+                          if (s.id === "adIgnite") {
+                            costLabel = `$${Number(queryCampaigns) * 250} (one-time)`;
+                          }
+                          if (s.id === "adFuel") {
+                            const adSpendAmount = Number(queryAdSpend) || 250;
+                            const campaignCount = Number(queryCampaigns) || 1;
+                            costLabel = `$${adSpendAmount * campaignCount}/month`;
+                          }
+                          return (
+                            <div key={s.id} className="flex justify-between items-center pb-2 border-b border-border-2">
+                              <span className="font-body-body-2">{s.name}</span>
+                              <span className="font-body-body-2">{costLabel}</span>
+                            </div>
+                          );
+                        })}
+
+                        {/* Totals */}
+                        <div className="flex justify-between items-center pt-2 font-bold text-accent">
+                          <span className="font-body-body-2">Monthly Total</span>
                           <span className="font-body-body-2">
-                            ${queryOneTimeTotal}
+                            ${queryMonthlyTotal}/month
                           </span>
                         </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
 
-                {/* Payment Form */}
-                <div
-                  className={`transition-all duration-500 ease-out ${fadeInDelay1}`}
-                >
-                  <form
-                    onSubmit={handleSubmit}
-                    className="bg-white p-6 rounded-xl border border-border-1 shadow-sm"
-                  >
-                    <h2 className="text-xl font-bold text-variant-background mb-4 font-heading-2">
-                      Complete Your Membership
-                    </h2>
-
-                    <div className="space-y-4">
-                      <div>
-                        <label
-                          htmlFor="name"
-                          className="block text-sm font-medium text-text mb-1 font-body-body-2"
-                        >
-                          Full Name
-                        </label>
-                        <input
-                          type="text"
-                          id="name"
-                          name="name"
-                          value={formData.name}
-                          onChange={handleInputChange}
-                          className={`w-full px-4 py-2 rounded-md border ${formErrors.name ? "border-tomato" : "border-border-2"} focus:outline-none focus:ring-2 focus:ring-accent/50 font-body-body-2`}
-                          placeholder="Enter your full name"
-                        />
-                        {formErrors.name && (
-                          <p className="mt-1 text-xs text-tomato font-body-body-2">
-                            {formErrors.name}
-                          </p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="businessName"
-                          className="block text-sm font-medium text-text mb-1 font-body-body-2"
-                        >
-                          Business Name
-                        </label>
-                        <input
-                          type="text"
-                          id="businessName"
-                          name="businessName"
-                          value={formData.businessName}
-                          onChange={handleInputChange}
-                          className={`w-full px-4 py-2 rounded-md border ${formErrors.businessName ? "border-tomato" : "border-border-2"} focus:outline-none focus:ring-2 focus:ring-accent/50 font-body-body-2`}
-                          placeholder="Enter your business name"
-                        />
-                        {formErrors.businessName && (
-                          <p className="mt-1 text-xs text-tomato font-body-body-2">
-                            {formErrors.businessName}
-                          </p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="email"
-                          className="block text-sm font-medium text-text mb-1 font-body-body-2"
-                        >
-                          Email
-                        </label>
-                        <input
-                          type="email"
-                          id="email"
-                          name="email"
-                          value={formData.email}
-                          onChange={handleInputChange}
-                          className={`w-full px-4 py-2 rounded-md border ${formErrors.email ? "border-tomato" : "border-border-2"} focus:outline-none focus:ring-2 focus:ring-accent/50 font-body-body-2`}
-                          placeholder="Enter your email"
-                        />
-                        {formErrors.email && (
-                          <p className="mt-1 text-xs text-tomato font-body-body-2">
-                            {formErrors.email}
-                          </p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="phone"
-                          className="block text-sm font-medium text-text mb-1 font-body-body-2"
-                        >
-                          Phone
-                        </label>
-                        <input
-                          type="tel"
-                          id="phone"
-                          name="phone"
-                          value={formData.phone}
-                          onChange={handleInputChange}
-                          className={`w-full px-4 py-2 rounded-md border ${formErrors.phone ? "border-tomato" : "border-border-2"} focus:outline-none focus:ring-2 focus:ring-accent/50 font-body-body-2`}
-                          placeholder="Enter your phone number"
-                        />
-                        {formErrors.phone && (
-                          <p className="mt-1 text-xs text-tomato font-body-body-2">
-                            {formErrors.phone}
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Removed Payment Method Field */}
-                      {/*
-                      <div>
-                        <label htmlFor="paymentMethod" className="block text-sm font-medium text-text mb-1">
-                          Payment Method
-                        </label>
-                        <select
-                          id="paymentMethod"
-                          name="paymentMethod"
-                          value={formData.paymentMethod}
-                          onChange={handleInputChange}
-                          className="w-full px-4 py-2 rounded-md border border-border-2 focus:outline-none focus:ring-2 focus:ring-accent/50"
-                        >
-                          <option value="creditCard">Credit Card</option>
-                          <option value="paypal">PayPal</option>
-                        </select>
-                      </div>
-                      */}
-
-                      {(queryAdIgnite === "true" ||
-                        queryAdBlaze === "true" ||
-                        queryAdFuel === "true") && (
-                          <div className="bg-main-background p-3 rounded-md">
-                            <p className="text-sm text-text font-body-body-2">
-                              <span className="font-medium font-body-body-2">
-                                Note:
-                              </span>{" "}
-                              {queryAdFuel === "true"
-                                ? `Your monthly ad spend of $${Number(queryAdSpend) || 250} × ${Number(queryCampaigns) || 1} campaign${Number(queryCampaigns) > 1 ? 's' : ''} = $${(Number(queryAdSpend) || 250) * (Number(queryCampaigns) || 1)}/month will go directly to advertising platforms. Our team will help set up your campaigns after sign-up.`
-                                : "For your advertising campaign, we'll contact you to confirm your ad spend budget after sign-up."
-                              }
-                            </p>
+                        {queryOneTimeTotal && Number(queryOneTimeTotal) > 0 && (
+                          <div className="flex justify-between items-center pt-2 font-bold text-tomato">
+                            <span className="font-body-body-2">
+                              One-Time Costs
+                            </span>
+                            <span className="font-body-body-2">
+                              ${queryOneTimeTotal}
+                            </span>
                           </div>
                         )}
-
-                      <div className="pt-2">
-                        <label className="flex items-start gap-2">
-                          <input
-                            type="checkbox"
-                            name="agreeTerms"
-                            checked={formData.agreeTerms}
-                            onChange={handleInputChange}
-                            className="mt-1"
-                          />
-                          <span className="text-sm text-text font-body-body-2">
-                            I agree to the{" "}
-                            <a href="#" className="text-accent hover:underline">
-                              KISSTECH Club Terms & Conditions
-                            </a>
-                          </span>
-                        </label>
-                        {formErrors.agreeTerms && (
-                          <p className="mt-1 text-xs text-tomato font-body-body-2">
-                            {formErrors.agreeTerms}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="pt-4">
-                        <Button
-                          getAQuote={
-                            isSubmitting
-                              ? "Processing..."
-                              : "Complete My Membership"
-                          }
-                          propPadding="14px 30px"
-                          propBackgroundColor="#ee5a28"
-                          propMinWidth1="86px"
-                          propColor="#fff"
-                          buttonBorder="none"
-                          getAQuoteDisplay="inline-block"
-                          onButtonClick={
-                            isSubmitting ? undefined : handleButtonSubmit
-                          }
-                          className="w-full font-body-body-2"
-                        />
                       </div>
                     </div>
-                  </form>
+                  </div>
+
+                  {/* Payment Form */}
+                  <div
+                    className={`transition-all duration-500 ease-out ${fadeInDelay1}`}
+                  >
+                    <form
+                      onSubmit={handleSubmit}
+                      className="bg-white p-6 rounded-xl border border-border-1 shadow-sm"
+                    >
+                      <h2 className="text-xl font-bold text-variant-background mb-4 font-heading-2">
+                        Complete Your Membership
+                      </h2>
+
+                      <div className="space-y-4">
+                        <div>
+                          <label
+                            htmlFor="name"
+                            className="block text-sm font-medium text-text mb-1 font-body-body-2"
+                          >
+                            Full Name
+                          </label>
+                          <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleInputChange}
+                            className={`w-full px-4 py-2 rounded-md border ${formErrors.name ? "border-tomato" : "border-border-2"} focus:outline-none focus:ring-2 focus:ring-accent/50 font-body-body-2`}
+                            placeholder="Enter your full name"
+                          />
+                          {formErrors.name && (
+                            <p className="mt-1 text-xs text-tomato font-body-body-2">
+                              {formErrors.name}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="businessName"
+                            className="block text-sm font-medium text-text mb-1 font-body-body-2"
+                          >
+                            Business Name
+                          </label>
+                          <input
+                            type="text"
+                            id="businessName"
+                            name="businessName"
+                            value={formData.businessName}
+                            onChange={handleInputChange}
+                            className={`w-full px-4 py-2 rounded-md border ${formErrors.businessName ? "border-tomato" : "border-border-2"} focus:outline-none focus:ring-2 focus:ring-accent/50 font-body-body-2`}
+                            placeholder="Enter your business name"
+                          />
+                          {formErrors.businessName && (
+                            <p className="mt-1 text-xs text-tomato font-body-body-2">
+                              {formErrors.businessName}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="email"
+                            className="block text-sm font-medium text-text mb-1 font-body-body-2"
+                          >
+                            Email
+                          </label>
+                          <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleInputChange}
+                            className={`w-full px-4 py-2 rounded-md border ${formErrors.email ? "border-tomato" : "border-border-2"} focus:outline-none focus:ring-2 focus:ring-accent/50 font-body-body-2`}
+                            placeholder="Enter your email"
+                          />
+                          {formErrors.email && (
+                            <p className="mt-1 text-xs text-tomato font-body-body-2">
+                              {formErrors.email}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="phone"
+                            className="block text-sm font-medium text-text mb-1 font-body-body-2"
+                          >
+                            Phone
+                          </label>
+                          <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value={formData.phone}
+                            onChange={handleInputChange}
+                            className={`w-full px-4 py-2 rounded-md border ${formErrors.phone ? "border-tomato" : "border-border-2"} focus:outline-none focus:ring-2 focus:ring-accent/50 font-body-body-2`}
+                            placeholder="Enter your phone number"
+                          />
+                          {formErrors.phone && (
+                            <p className="mt-1 text-xs text-tomato font-body-body-2">
+                              {formErrors.phone}
+                            </p>
+                          )}
+                        </div>
+
+                        {/* Removed Payment Method Field */}
+                        {/*
+                        <div>
+                          <label htmlFor="paymentMethod" className="block text-sm font-medium text-text mb-1">
+                            Payment Method
+                          </label>
+                          <select
+                            id="paymentMethod"
+                            name="paymentMethod"
+                            value={formData.paymentMethod}
+                            onChange={handleInputChange}
+                            className="w-full px-4 py-2 rounded-md border border-border-2 focus:outline-none focus:ring-2 focus:ring-accent/50"
+                          >
+                            <option value="creditCard">Credit Card</option>
+                            <option value="paypal">PayPal</option>
+                          </select>
+                        </div>
+                        */}
+
+                        {(queryAdIgnite === "true" ||
+                          queryAdBlaze === "true" ||
+                          queryAdFuel === "true") && (
+                            <div className="bg-main-background p-3 rounded-md">
+                              <p className="text-sm text-text font-body-body-2">
+                                <span className="font-medium font-body-body-2">
+                                  Note:
+                                </span>{" "}
+                                {queryAdFuel === "true"
+                                  ? `Your monthly ad spend of $${Number(queryAdSpend) || 250} × ${Number(queryCampaigns) || 1} campaign${Number(queryCampaigns) > 1 ? 's' : ''} = $${(Number(queryAdSpend) || 250) * (Number(queryCampaigns) || 1)}/month will go directly to advertising platforms. Our team will help set up your campaigns after sign-up.`
+                                  : "For your advertising campaign, we'll contact you to confirm your ad spend budget after sign-up."
+                                }
+                              </p>
+                            </div>
+                          )}
+
+                        <div className="pt-2">
+                          <label className="flex items-start gap-2">
+                            <input
+                              type="checkbox"
+                              name="agreeTerms"
+                              checked={formData.agreeTerms}
+                              onChange={handleInputChange}
+                              className="mt-1"
+                            />
+                            <span className="text-sm text-text font-body-body-2">
+                              I agree to the{" "}
+                              <a href="#" className="text-accent hover:underline">
+                                KISSTECH Club Terms & Conditions
+                              </a>
+                            </span>
+                          </label>
+                          {formErrors.agreeTerms && (
+                            <p className="mt-1 text-xs text-tomato font-body-body-2">
+                              {formErrors.agreeTerms}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="pt-4">
+                          <Button
+                            getAQuote={
+                              isSubmitting
+                                ? "Processing..."
+                                : "Complete My Membership"
+                            }
+                            propPadding="14px 30px"
+                            propBackgroundColor="#ee5a28"
+                            propMinWidth1="86px"
+                            propColor="#fff"
+                            buttonBorder="none"
+                            getAQuoteDisplay="inline-block"
+                            onButtonClick={
+                              isSubmitting ? undefined : handleButtonSubmit
+                            }
+                            className="w-full font-body-body-2"
+                          />
+                        </div>
+                      </div>
+                    </form>
+                  </div>
                 </div>
-              </div>
-            </>
-          )}
-        </div>
-      </section>
+              </>
+            )}
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>
