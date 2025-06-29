@@ -11,6 +11,13 @@
   font-style: normal;
 }
 
+/* Fallback font for ETmodules - use a simple down arrow */
+@font-face {
+  font-family: ETmodules-fallback;
+  font-display: block;
+  src: local('Arial'), local('sans-serif');
+}
+
 /* WordPress/Divi Header Styles */
 body {
   font-family: 'Montserrat', Helvetica, Arial, Lucida, sans-serif;
@@ -58,6 +65,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   padding: 31px 0;
   white-space: nowrap;
+  position: relative;
 }
 
 .et_pb_fullwidth_menu--style-left_aligned .et_pb_menu_inner_container,
@@ -83,7 +91,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .et_pb_fullwidth_menu_0_tb_header .et_pb_row > .et_pb_menu__logo-wrap .et_pb_menu__logo img {
   height: auto;
-  max-height: none;
+  max-height: 54px;
+  width: auto;
+  max-width: 100%;
 }
 
 .et_pb_row {
@@ -167,6 +177,7 @@ h1, h2, h3, h4, h5, h6 {
   display: inline-block;
   font-size: 14px;
   padding-right: 22px;
+  position: relative;
 }
 
 .et-menu > li:last-child {
@@ -193,10 +204,13 @@ h1, h2, h3, h4, h5, h6 {
 .et-menu li > a {
   padding-bottom: 29px;
   word-wrap: break-word;
+  position: relative;
 }
 
 /* Submenu Styles */
-.nav li ul {
+.nav li ul,
+.et-menu li ul,
+.sub-menu {
   position: absolute;
   padding: 20px 0;
   z-index: 9999;
@@ -211,35 +225,79 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
 }
 
-.nav li:hover > ul {
+.nav li:hover > ul,
+.et-menu li:hover > ul,
+.menu-item:hover > .sub-menu {
   opacity: 1;
   visibility: visible;
 }
 
-.nav li li a {
+.nav li li a,
+.et-menu li li a,
+.sub-menu li a {
   font-size: 14px;
   padding: 6px 20px;
   width: 200px;
   transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out;
+  color: #E02B20 !important;
 }
 
-.nav li li a:hover {
+.nav li li a:hover,
+.et-menu li li a:hover,
+.sub-menu li a:hover {
   background-color: rgba(0,0,0,.03);
   opacity: 0.7;
 }
 
-.menu-item-has-children > a:first-child:after {
-  font-family: ETmodules;
+/* Dropdown Arrow Styles - Multiple approaches for compatibility */
+.menu-item-has-children > a:first-child:after,
+.et-menu .menu-item-has-children > a:after,
+.menu-item-has-children > a:after {
+  font-family: ETmodules, ETmodules-fallback, Arial, sans-serif;
   content: "3";
   font-size: 16px;
   position: absolute;
-  right: 0;
-  top: 0;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
   font-weight: 800;
+  color: #E02B20 !important;
+  line-height: 1;
+  width: 16px;
+  height: 16px;
+  display: inline-block;
 }
 
-.menu-item-has-children > a:first-child {
-  padding-right: 20px;
+/* Fallback for when ETmodules font doesn't load */
+.menu-item-has-children > a:first-child:before,
+.et-menu .menu-item-has-children > a:before {
+  content: "▼";
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #E02B20 !important;
+  line-height: 1;
+  display: none;
+}
+
+/* Show fallback arrow if ETmodules fails */
+@supports not (font-family: ETmodules) {
+  .menu-item-has-children > a:first-child:after {
+    display: none;
+  }
+  .menu-item-has-children > a:first-child:before {
+    display: inline-block;
+  }
+}
+
+.menu-item-has-children > a:first-child,
+.et-menu .menu-item-has-children > a {
+  padding-right: 25px;
+  position: relative;
+  display: inline-block;
 }
 
 /* Mobile Menu */
@@ -255,7 +313,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .mobile_menu_bar:before {
-  font-family: ETmodules;
+  font-family: ETmodules, Arial, sans-serif;
   content: "a";
   font-size: 32px;
   position: relative;
@@ -263,6 +321,15 @@ h1, h2, h3, h4, h5, h6 {
   top: 0;
   cursor: pointer;
   color: #7EBEC5;
+}
+
+/* Fallback hamburger menu icon */
+@supports not (font-family: ETmodules) {
+  .mobile_menu_bar:before {
+    content: "☰";
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+  }
 }
 
 .et_mobile_menu {

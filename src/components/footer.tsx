@@ -45,6 +45,8 @@ const Footer: FC = () => {
       <Head>
         {/* Footer specific styles */}
         <link rel="stylesheet" href="/styles/footer.css" />
+        {/* ETmodules font for social icons */}
+        <link rel="stylesheet" href="/wp-content/themes/Divi/core/admin/fonts/modules.css" />
         <style jsx global>{`
           /* Inline fallback styles to ensure background color is applied */
           footer.et-l.et-l--footer {
@@ -65,7 +67,7 @@ const Footer: FC = () => {
           }
           
           .dsm-menu a {
-            color: #ffffff !important;
+            color: #2ea3f2 !important;
           }
           
           .et_pb_text_0_tb_footer,
@@ -108,14 +110,14 @@ const Footer: FC = () => {
                             }`}
                           >
                             <Link href={item.href} itemProp="url">
-                              <span itemProp="name" style={{ color: '#ffffff' }}>{item.label}</span>
+                              <span itemProp="name" style={{ color: '#2ea3f2' }}>{item.label}</span>
                             </Link>
                             {item.submenu && (
                               <ul className="sub-menu">
                                 {item.submenu.map((subItem, subIndex) => (
                                   <li key={subIndex} className="menu-item menu-item-type-post_type menu-item-object-page">
                                     <Link href={subItem.href} itemProp="url">
-                                      <span itemProp="name" style={{ color: '#ffffff' }}>{subItem.label}</span>
+                                      <span itemProp="name" style={{ color: '#2ea3f2' }}>{subItem.label}</span>
                                     </Link>
                                   </li>
                                 ))}
@@ -168,17 +170,6 @@ const Footer: FC = () => {
                         title={social.title}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{
-                          backgroundColor: '#ffffff',
-                          color: '#2A3A8C',
-                          width: '40px',
-                          height: '40px',
-                          borderRadius: '50%',
-                          display: 'inline-block',
-                          textAlign: 'center',
-                          lineHeight: '36px',
-                          border: '2px solid #ffffff'
-                        }}
                       >
                         <span className="et_pb_social_media_follow_network_name" aria-hidden="true">
                           Follow
@@ -191,8 +182,8 @@ const Footer: FC = () => {
 
               {/* Copyright Column */}
               <div className="et_pb_column et_pb_column_1_4 et_pb_column_3_tb_footer et_pb_css_mix_blend_mode_passthrough et-last-child">
-                <div className="et_pb_module et_pb_text et_pb_text_0_tb_footer et_pb_text_align_left et_pb_bg_layout_dark">
-                  <div className="et_pb_text_inner" style={{ color: '#ffffff' }}>
+                <div className="et_pb_module et_pb_text et_pb_text_0_tb_footer et_pb_text_align_right et_pb_bg_layout_dark">
+                  <div className="et_pb_text_inner" style={{ color: '#ffffff', textAlign: 'right' }}>
                     All rights reserved. 2025 Kisstech
                   </div>
                 </div>

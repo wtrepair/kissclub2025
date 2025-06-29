@@ -3,24 +3,50 @@
 /* Footer container and background - Higher specificity */
 .et-l.et-l--footer {
   background-color: #2A3A8C !important;
+  min-height: 200px !important;
+  width: 100% !important;
 }
 
 .et_pb_section_0_tb_footer.et_pb_section,
 .et_pb_section_0_tb_footer {
   background-color: #2A3A8C !important;
   padding: 40px 0 !important;
+  min-height: 200px !important;
+  width: 100% !important;
 }
 
 footer.et-l.et-l--footer {
   background-color: #2A3A8C !important;
+  min-height: 200px !important;
+  width: 100% !important;
 }
 
 footer.et-l.et-l--footer .et_builder_inner_content {
   background-color: #2A3A8C !important;
+  min-height: 200px !important;
+  width: 100% !important;
 }
 
 footer.et-l.et-l--footer .et_pb_section {
   background-color: #2A3A8C !important;
+  min-height: 200px !important;
+  width: 100% !important;
+}
+
+/* Ensure the footer row also has blue background */
+.et_pb_row_0_tb_footer {
+  background-color: #2A3A8C !important;
+  min-height: 120px !important;
+  width: 100% !important;
+}
+
+/* Ensure all footer columns have blue background */
+.et_pb_column_0_tb_footer,
+.et_pb_column_1_tb_footer,
+.et_pb_column_2_tb_footer,
+.et_pb_column_3_tb_footer {
+  background-color: #2A3A8C !important;
+  min-height: 120px !important;
 }
 
 .et_pb_with_background {
@@ -34,13 +60,9 @@ footer.et-l.et-l--footer .et_pb_section {
   /* Regular section styling */
 }
 
-.et_pb_row_0_tb_footer {
-  display: flex;
-  flex-wrap: wrap;
-  width: 80%;
-  max-width: 1080px;
-  margin: auto;
-  position: relative;
+/* Let the Divi theme handle the row display (float-based columns) */
+.et_pb_row {
+  /* This class is intentionally left empty to allow default Divi styles to apply */
 }
 
 .et_pb_column {
@@ -52,10 +74,21 @@ footer.et-l.et-l--footer .et_pb_section {
   min-height: 1px;
 }
 
-.et_pb_column_1_4 {
-  width: 23.25%;
+/* Correct gutter widths for 4 columns in et_pb_gutters3 */
+.et_pb_gutters3 .et_pb_column_1_4 {
+  width: 20.875%;
   margin-right: 5.5%;
-  padding: 20px 0;
+}
+
+.et_pb_gutters3 .et_pb_row .et_pb_column_1_4 {
+   width: 20.875%;
+   margin-right: 5.5%;
+}
+
+.et_pb_column_1_4 {
+  width: 20.875%; /* Fallback for contexts where .et_pb_gutters3 is not a parent */
+  margin-right: 5.5%;
+  padding: 0; /* Remove default padding to match original */
 }
 
 .et_pb_column.et-last-child,
@@ -115,16 +148,13 @@ footer.et-l.et-l--footer .et_pb_section {
 }
 
 .dsm-menu a {
-  color: #ffffff !important;
-  text-decoration: none;
-  display: block;
-  padding: 5px 0;
-  font-size: 14px;
+  color: #2ea3f2 !important;
+  font-weight: 400;
 }
 
 .dsm-menu a:hover {
   opacity: 0.8;
-  color: #ffffff !important;
+  color: #2ea3f2 !important;
 }
 
 .dsm-menu .sub-menu {
@@ -200,16 +230,18 @@ footer.et-l.et-l--footer .et_pb_section {
 }
 
 .et_pb_social_icon a {
-  display: inline-block;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  text-align: center;
-  line-height: 36px;
+  border-radius: 3px !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #ffffff !important;
   color: #2A3A8C !important;
-  text-decoration: none;
-  position: relative;
-  background-color: #FFFFFF !important;
+  border: 2px solid #FFFFFF !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+  margin-right: 10px !important;
 }
 
 .et_pb_with_border {
@@ -217,21 +249,47 @@ footer.et-l.et-l--footer .et_pb_section {
 }
 
 .et_pb_social_icon a:before {
-  font-family: ETmodules !important;
-  font-size: 16px;
   color: #2A3A8C !important;
 }
 
+/* Social Media Icons using ETmodules font */
 .et-social-facebook a.icon:before {
   content: "\e093";
+  font-family: 'ETmodules' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .et-social-twitter a.icon:before {
   content: "\e094";
+  font-family: 'ETmodules' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .et-social-youtube a.icon:before {
   content: "\e0a6";
+  font-family: 'ETmodules' !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .et_pb_social_media_follow_network_name {
@@ -313,4 +371,42 @@ footer.et-l.et-l--footer .et_pb_section {
   .et_pb_row_0_tb_footer {
     flex-direction: column;
   }
+}
+
+/* === OVERRIDES TO MATCH ORIGINAL WORDPRESS FOOTER === */
+
+/* 2. Ensure Services submenu is always visible (no hover dropdown) */
+.dsm-menu .menu-item-has-children > .sub-menu {
+  display: block !important;
+  position: static !important;
+  padding: 0 0 0 20px !important;
+  margin: 5px 0 0 0 !important;
+  width: auto !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Remove dropdown arrow in footer navigation */
+.dsm-menu .menu-item-has-children > a:after,
+.dsm-menu .menu-item-has-children > a:before {
+  display: none !important;
+}
+
+/* bullet style for sub items */
+.dsm-menu .sub-menu li {
+  list-style-type: disc !important;
+  margin-left: 1em;
+}
+
+/* last column text alignment right like original */
+.et_pb_column_3_tb_footer .et_pb_text_inner {
+  text-align: right !important;
+}
+
+/* 5. Remove extra whitespace below footer */
+body > footer.et-l.et-l--footer {
+  margin-bottom: 0 !important;
 } 

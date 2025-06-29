@@ -31,6 +31,70 @@ const Header: FC = () => {
         />
         {/* Header specific styles */}
         <link rel="stylesheet" href="/styles/header.css" />
+        <style jsx global>{`
+          /* Inline fallback styles to ensure dropdown arrow works */
+          .menu-item-has-children > a {
+            position: relative !important;
+            padding-right: 25px !important;
+            display: inline-block !important;
+          }
+          
+          .menu-item-has-children > a:after {
+            font-family: ETmodules, Arial, sans-serif !important;
+            content: "3" !important;
+            font-size: 16px !important;
+            position: absolute !important;
+            right: -10px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            font-weight: 800 !important;
+            color: #E02B20 !important;
+            line-height: 1 !important;
+            width: 16px !important;
+            height: 16px !important;
+            display: inline-block !important;
+          }
+          
+          /* Fallback if ETmodules font fails */
+          @supports not (font-family: ETmodules) {
+            .menu-item-has-children > a:after {
+              content: "▼" !important;
+              font-family: Arial, sans-serif !important;
+              font-size: 12px !important;
+            }
+          }
+          
+          .sub-menu {
+            position: absolute !important;
+            top: 100% !important;
+            left: 0 !important;
+            z-index: 9999 !important;
+            background: #fff !important;
+            border-top: 3px solid #2ea3f2 !important;
+            box-shadow: 0 2px 5px rgba(0,0,0,.1) !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            width: 240px !important;
+            padding: 20px 0 !important;
+          }
+          
+          .menu-item-has-children:hover > .sub-menu {
+            visibility: visible !important;
+            opacity: 1 !important;
+          }
+          
+          .sub-menu li a {
+            color: #E02B20 !important;
+            padding: 6px 20px !important;
+            display: block !important;
+            width: 200px !important;
+          }
+          
+          .sub-menu li a:hover {
+            background-color: rgba(0,0,0,.03) !important;
+            opacity: 0.7 !important;
+          }
+        `}</style>
       </Head>
       
       <header className="et-l et-l--header">
@@ -66,7 +130,14 @@ const Header: FC = () => {
                               item.submenu ? 'menu-item-has-children' : ''
                             }`}
                           >
-                            <Link href={item.href}>
+                            <Link 
+                              href={item.href}
+                              style={item.submenu ? { 
+                                position: 'relative', 
+                                paddingRight: '25px',
+                                display: 'inline-block'
+                              } : {}}
+                            >
                               {item.label}
                             </Link>
                             {item.submenu && (
