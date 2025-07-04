@@ -6,7 +6,7 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import { preloadImages, criticalImages } from "../utils/imagePreloader";
 import { reportWebVitals } from "../utils/webVitals";
 import type { Metric } from "web-vitals";
-import "../styles/globals.css";
+import "./globals.css";
 
 function MyApp({ Component, pageProps }: AppProps) {
   const router = useRouter();
