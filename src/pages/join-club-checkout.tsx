@@ -295,10 +295,10 @@ const JoinClubCheckout: NextPage = () => {
     : "opacity-0 translate-y-4";
 
   return (
-    <div className="w-full relative bg-white flex flex-col items-start justify-start leading-[normal] tracking-[normal] min-h-screen">
+    <div className="bg-white">
       <Header />
 
-      <main className="w-full flex-grow">
+      <main className="w-full" style={{ minHeight: "60vh" }}>
         {/* Page Content */}
         <section className="self-stretch bg-main-background overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full">
           <div
