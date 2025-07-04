@@ -27,7 +27,7 @@ footer.et-l.et-l--footer .et_builder_inner_content {
   width: 100% !important;
 }
 
-footer.et-l.et-l--footer .et_pb_section {
+footer.et_pb_section {
   background-color: #2A3A8C !important;
   min-height: 200px !important;
   width: 100% !important;
@@ -329,6 +329,20 @@ footer.et-l.et-l--footer .et_pb_section {
 .et_builder_inner_content {
   position: relative;
   z-index: 1;
+}
+
+/* Ensure rows containing floated columns clear properly */
+.et_pb_row::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* As a fallback, also clear columns container */
+.et_builder_inner_content::after {
+  content: "";
+  display: block;
+  clear: both;
 }
 
 /* Responsive Styles */
