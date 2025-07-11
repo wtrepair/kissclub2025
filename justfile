@@ -9,11 +9,11 @@ alias r := run
 alias s := sync
 
 @default:
-    just --list
+	just --list
 
 purge:
-    echo "🗑️  Purging top‑level directories (excluding justfile)…"
-    fd --type d --max-depth 1 --exclude vercel.json --exclude justfile . -x rm -rf
+    echo "🗑️  Purging top‑level directories…"
+    rm -rf "{{ justfile_directory() }}/public/"
     echo "✅ Purge complete!"
 
 unpack zipfile:
@@ -23,11 +23,12 @@ unpack zipfile:
     zip_name=$(basename "{{zipfile}}" .zip)
 
     echo "→ Unzipping {{zipfile}} …"
-    -unzip "{{zipfile}}"
+    -unzip "{{zipfile}}" 
 
     echo "→ Moving extracted files to $(pwd) …"
     # Use wildcard to match the actual simply-static directory that gets created
-    mv bitnami/wordpress/wp-content/uploads/simply-static/temp-files/simply-static-*/* .
+    mkdir -p ./public
+    mv bitnami/wordpress/wp-content/uploads/simply-static/temp-files/simply-static-*/* ./public/
 
     echo "→ Cleaning up nested Bitnami tree …"
     rm -rf bitnami
