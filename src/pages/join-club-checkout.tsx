@@ -294,9 +294,19 @@ const JoinClubCheckout: NextPage = () => {
 
       <main className="w-full" style={{ minHeight: "60vh" }}>
         {/* Page Content */}
-        <section className="self-stretch bg-main-background overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full">
+        <section
+          className="self-stretch overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full relative"
+          style={{
+            backgroundImage: `url('/wp-content/uploads/2025/04/20250416_2252_Handshake-of-Partnership_simple_compose_01js0ter3weaktxhq13rfy1fy4-copy.jpg')`,
+            backgroundSize: '100%',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          {/* Light overlay for better content readability */}
+          <div className="absolute inset-0 bg-white/40"></div>
           <div
-            className={`max-w-3xl w-full mx-auto transition-all duration-500 ease-out ${fadeIn}`}
+            className={`max-w-3xl w-full mx-auto transition-all duration-500 ease-out ${fadeIn} relative z-10`}
           >
             {isSuccess ? (
               <div className="text-center">
@@ -334,7 +344,7 @@ const JoinClubCheckout: NextPage = () => {
                   <h1 className="text-29xl font-bold text-variant-background mb-4 mq750:text-19xl mq450:text-15xl font-heading-2">
                     You&apos;re Moments Away from Joining the KISSTECH Club!
                   </h1>
-                  <p className="text-lg text-text font-body-body-2">
+                  <p className="text-lg text-white font-body-body-2">
                     Review your selections below. We&apos;ll handle the rest—your
                     tech worries are about to become history!
                   </p>
@@ -573,7 +583,20 @@ const JoinClubCheckout: NextPage = () => {
                           <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full px-4 py-2 rounded-md bg-accent text-white font-body-body-2 font-medium hover:bg-accent-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full px-4 py-2 rounded-md text-white font-body-body-2 font-medium transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                            style={{
+                              backgroundColor: '#ee5a28',
+                            }}
+                            onMouseEnter={(e) => {
+                              if (!isSubmitting) {
+                                e.currentTarget.style.backgroundColor = '#d54e23';
+                              }
+                            }}
+                            onMouseLeave={(e) => {
+                              if (!isSubmitting) {
+                                e.currentTarget.style.backgroundColor = '#ee5a28';
+                              }
+                            }}
                           >
                             {isSubmitting ? "Processing..." : "Complete My Membership"}
                           </button>
