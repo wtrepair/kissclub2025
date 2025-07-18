@@ -7,16 +7,19 @@ const NAV_ITEMS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   {
-    href: "#",
+    href: "/services",
     label: "Services",
     submenu: [
       { href: "/domainmail", label: "DomainMail" },
       { href: "/ringsuite", label: "RingSuite" },
       { href: "/contentpilot", label: "ContentPilot" },
       { href: "/paywise", label: "PayWise" },
+      { href: "/ad-services", label: "Ad Services" },
+      { href: "/brandkit", label: "BrandKit" },
+      { href: "/web-solutions", label: "Web Solutions" },
     ],
   },
-  { href: "/lp", label: "Club Membership" },
+  { href: "/join-club", label: "Club Membership" },
 ];
 
 const Header: FC = () => {
@@ -43,8 +46,8 @@ const Header: FC = () => {
                     <Link href="/">
                       <Image
                         decoding="async"
-                        width="480"
-                        height="83"
+                        width="240"
+                        height="42"
                         src="/wp-content/uploads/2025/04/LogoKisstech-03.png"
                         alt="Kisstech Logo"
                         className="wp-image-14"
@@ -92,12 +95,6 @@ const Header: FC = () => {
                   </div>
                 </div>
 
-                <div className="et_pb_menu__right-area">
-                  <Link href="/join-club" className={styles.joinClubButton}>
-                    Join the Club
-                  </Link>
-                </div>
-
               </div>
 
               {/* Mobile Menu */}
@@ -128,11 +125,6 @@ const Header: FC = () => {
                         )}
                       </li>
                     ))}
-                    <li>
-                      <Link href="/join-club" className={styles.joinClubButton} onClick={() => setMobileMenuOpen(false)}>
-                        Join the Club
-                      </Link>
-                    </li>
                   </ul>
                 </div>
               )}
