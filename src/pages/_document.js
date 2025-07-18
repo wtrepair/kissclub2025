@@ -35,7 +35,7 @@ export default function Document() {
         />
         {/* eslint-disable-next-line @next/next/google-font-preconnect */}
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400&family=Poppins:100,200,300,400,500,600,700,800,900&family=Montserrat:100,200,300,400,500,600,700,800,900&family=Mulish:200,300,400,500,600,700,800,900&display=swap"
           rel="stylesheet"
         />
 

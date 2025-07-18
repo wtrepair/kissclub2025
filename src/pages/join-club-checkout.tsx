@@ -3,7 +3,6 @@ import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import Header from "../components/header";
 import Footer from "../components/footer";
-import Button from "../components/button";
 
 type Service = {
   id: string;
@@ -196,11 +195,6 @@ const JoinClubCheckout: NextPage = () => {
   // Handle form submission with event
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    processFormSubmission();
-  };
-
-  // Handle form submission without event (for Button component)
-  const handleButtonSubmit = () => {
     processFormSubmission();
   };
 
@@ -576,23 +570,13 @@ const JoinClubCheckout: NextPage = () => {
                         </div>
 
                         <div className="pt-4">
-                          <Button
-                            getAQuote={
-                              isSubmitting
-                                ? "Processing..."
-                                : "Complete My Membership"
-                            }
-                            propPadding="14px 30px"
-                            propBackgroundColor="#ee5a28"
-                            propMinWidth1="86px"
-                            propColor="#fff"
-                            buttonBorder="none"
-                            getAQuoteDisplay="inline-block"
-                            onButtonClick={
-                              isSubmitting ? undefined : handleButtonSubmit
-                            }
-                            className="w-full font-body-body-2"
-                          />
+                          <button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className="w-full px-4 py-2 rounded-md bg-accent text-white font-body-body-2 font-medium hover:bg-accent-dark transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                          >
+                            {isSubmitting ? "Processing..." : "Complete My Membership"}
+                          </button>
                         </div>
                       </div>
                     </form>

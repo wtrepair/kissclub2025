@@ -24,10 +24,6 @@ const nextConfig = {
    */
   async rewrites() {
     return [
-      // --- Only keep the next two rules if you chose Strategy B ---
-      // { source: '/join',               destination: '/join-club' },
-      // { source: '/join/checkout',      destination: '/join-club-checkout' },
-
       // --- Static WP fallback rules (keep in ALL cases) ------------
       { source: '/:path*/', destination: '/:path*/index.html' },
       { source: '/',        destination: '/index.html' },

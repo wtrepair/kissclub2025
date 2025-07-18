@@ -403,8 +403,8 @@ const JoinClub: NextPage = () => {
                         href={`#${c.id}`}
                         onClick={(e) => handleSidebarClick(e, c.id)}
                         className={`group flex items-center gap-2.5 px-3 py-2.5 rounded-lg border shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 ${isActive
-                            ? "bg-accent/10 border-accent/40 shadow-md -translate-y-1"
-                            : "bg-white border-gray-200 hover:border-accent/30"
+                          ? "bg-accent/10 border-accent/40 shadow-md -translate-y-1"
+                          : "bg-white border-gray-200 hover:border-accent/30"
                           }`}
                       >
                         <div className={`flex-shrink-0 w-6 h-6 rounded-md flex items-center justify-center transition-colors duration-300 ${isActive ? "bg-accent/20" : "bg-main-background group-hover:bg-accent/10"
