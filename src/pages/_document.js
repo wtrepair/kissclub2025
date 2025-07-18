@@ -22,7 +22,7 @@ export default function Document() {
         {/* DNS prefetch for external resources - Removed GFonts prefetch as preconnect is used below */}
         {/* <link rel="dns-prefetch" href="https://fonts.googleapis.com" /> */}
         {/* <link rel="dns-prefetch" href="https://fonts.gstatic.com" /> */}
-        
+
         {/* Google Fonts with Preconnect - using the recommended structure */}
         <link
           rel="preconnect"
@@ -35,17 +35,17 @@ export default function Document() {
         />
         {/* eslint-disable-next-line @next/next/google-font-preconnect */}
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400&family=Poppins:100,200,300,400,500,600,700,800,900&family=Montserrat:100,200,300,400,500,600,700,800,900&family=Mulish:200,300,400,500,600,700,800,900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400&family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Mulish:wght@200;300;400;500;600;700;800;900&display=swap"
           rel="stylesheet"
         />
 
         {/* Google tag (gtag.js) - Added */}
-        <Script 
+        <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=AW-16966034732"
         />
-        <Script 
-          id="gtag-init" 
+        <Script
+          id="gtag-init"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
@@ -60,7 +60,7 @@ export default function Document() {
       <body>
         {/* Google Tag Manager (noscript) */}
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-THQH7P7D"
-        height="0" width="0" style={{display:'none', visibility:'hidden'}}></iframe></noscript>
+          height="0" width="0" style={{ display: 'none', visibility: 'hidden' }}></iframe></noscript>
         {/* End Google Tag Manager (noscript) */}
         <Main />
         <NextScript />
