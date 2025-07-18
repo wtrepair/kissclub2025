@@ -319,47 +319,71 @@ const JoinClub: NextPage = () => {
 
       <main className="w-full" style={{ minHeight: "60vh" }}>
         {/* Hero Section */}
-        <section className="self-stretch bg-main-background overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full text-center">
+        <section
+          className="self-stretch overflow-hidden flex flex-col items-center justify-center py-20 px-5 box-border gap-8 max-w-full text-center relative"
+          style={{
+            backgroundImage: `url('/wp-content/uploads/2025/04/20250416_2252_Handshake-of-Partnership_simple_compose_01js0ter3weaktxhq13rfy1fy4-copy.jpg')`,
+            backgroundSize: '100%',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+
           <div
-            className={`max-w-4xl mx-auto transition-all duration-500 ease-out ${fadeIn}`}
+            className={`max-w-4xl mx-auto transition-all duration-500 ease-out ${fadeIn} relative z-10 bg-black/60 rounded-xl p-8 backdrop-blur-sm`}
           >
-            <h1 className="m-0 text-29xl font-bold text-variant-background leading-[1.2] mb-6 mq750:text-19xl mq450:text-15xl font-heading-2">
+            <h1 className="m-0 text-29xl font-bold text-white leading-[1.2] mb-6 mq750:text-19xl mq450:text-15xl font-heading-2">
               Running a Business Is Hard Enough—Let Us Handle the Tech.
             </h1>
 
-            <p className="m-0 text-lg text-text leading-[1.6] max-w-2xl mx-auto mb-8 font-body-body-2">
+            <p className="m-0 text-lg text-white/90 leading-[1.6] max-w-2xl mx-auto mb-8 font-body-body-2">
               Welcome to the KISSTECH Club, a stress-free, one-stop solution for
               your business technology. No more vendor juggling or hidden fees.
             </p>
 
-            <p className="text-xl font-medium text-accent mb-8 font-body-body-2">
+            <p className="text-xl font-medium text-white mb-8 font-body-body-2">
               For just $125/month, you&apos;ll be part of the KISSTECH Club—your
               gateway to flexible, affordable tech services that keep your
               business running smoothly.
             </p>
+          </div>
 
-            {/* Scroll indicator */}
-            <div className="animate-bounce mx-auto w-10 h-10 mt-10">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                className="w-10 h-10 text-accent"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 14l-7 7m0 0l-7-7m7 7V3"
-                />
-              </svg>
-            </div>
+          {/* Scroll indicator */}
+          <div
+            className="animate-bounce mx-auto w-10 h-10 mt-10 cursor-pointer"
+            onClick={() => {
+              const element = document.getElementById('service-selection');
+              if (element) {
+                const headerHeight = 80; // Approximate height of sticky header
+                const additionalOffset = 40; // Extra space for better visual positioning
+                const elementPosition = element.offsetTop - headerHeight - additionalOffset;
+
+                window.scrollTo({
+                  top: elementPosition,
+                  behavior: 'smooth'
+                });
+              }
+            }}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              className="w-10 h-10 text-white"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 14l-7 7m0 0l-7-7m7 7V3"
+              />
+            </svg>
           </div>
         </section>
 
         {/* Service Selection Section */}
-        <section className="self-stretch bg-white py-16 px-5 flex flex-col items-center">
+        <section id="service-selection" className="self-stretch bg-white py-16 px-5 flex flex-col items-center">
           <div className="max-w-5xl w-full mx-auto">
             <div
               className={`transition-all duration-500 ease-out ${fadeInDelay1}`}
