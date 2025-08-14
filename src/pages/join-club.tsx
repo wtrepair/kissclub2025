@@ -929,4 +929,8 @@ const JoinClub: NextPage = () => {
   );
 };
 
+export const getServerSideProps = async () => {
+  return { notFound: true };
+};
+
 export default JoinClub;

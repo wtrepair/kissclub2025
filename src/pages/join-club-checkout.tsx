@@ -30,6 +30,10 @@ declare global {
   }
 }
 
+export const getServerSideProps = async () => {
+  return { notFound: true };
+};
+
 const JoinClubCheckout: NextPage = () => {
   const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
